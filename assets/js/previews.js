@@ -5,6 +5,7 @@
 	var DEFAULT_WIDTH = 1280;
 	var DEFAULT_HEIGHT = 900;
 	var PHONE_WIDTH = 430;
+	var VIEW_WIDTH = 640;
 
 	/* Build */
 	function build(card) {
@@ -39,6 +40,7 @@
 			frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
 			frame.dataset.src = card.getAttribute('data-preview-url') || card.href;
 			frame.dataset.w = w;
+			frame.dataset.view = Math.min(w, parseInt(card.getAttribute('data-preview-view'), 10) || VIEW_WIDTH);
 			box.appendChild(frame);
 		}
 
@@ -56,8 +58,10 @@
 	function fit(box) {
 		var frame = box.querySelector('iframe');
 		if (!frame || !box.clientWidth) return;
-		var s = box.clientWidth / parseInt(frame.dataset.w, 10);
+		var w = parseInt(frame.dataset.w, 10);
+		var s = box.clientWidth / parseInt(frame.dataset.view, 10);
 		frame.style.setProperty('--preview-scale', s.toFixed(4));
+		frame.style.left = ((box.clientWidth - w * s) / 2).toFixed(1) + 'px';
 	}
 
 	/* Load */

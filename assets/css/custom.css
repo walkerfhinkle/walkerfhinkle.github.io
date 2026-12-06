@@ -103,7 +103,7 @@ a.project:hover, a.project:focus-visible {
 	position: relative;
 	overflow: hidden;
 	min-height: 13rem;
-	padding-right: 47%;
+	padding-right: calc(32% + 2rem);
 	background: rgb(var(--card-bg));
 }
 a.project.has-preview:hover, a.project.has-preview:focus-visible { background: rgb(var(--card-bg)); }
@@ -114,11 +114,11 @@ a.project.has-preview:hover, a.project.has-preview:focus-visible { background: r
 	top: 0;
 	right: 0;
 	bottom: 0;
-	width: 60%;
+	width: 32%;
 	z-index: 0;
 	overflow: hidden;
 	pointer-events: none;
-	opacity: 0.75;
+	opacity: 0.9;
 	transition: opacity 0.3s ease;
 }
 a.project:hover .project-preview, a.project:focus-visible .project-preview { opacity: 1; }
@@ -140,36 +140,22 @@ a.project:hover .project-preview, a.project:focus-visible .project-preview { opa
 	object-fit: cover;
 	object-position: top center;
 }
-.project-preview.is-logo img { object-fit: contain; padding: 1.5rem 1.5rem 1.5rem 35%; }
+.project-preview.is-logo img { object-fit: contain; padding: 1.5rem 1.5rem 1.5rem 20%; }
 
 .project-preview-blur {
 	position: absolute;
 	top: 0;
 	right: 0;
 	bottom: 0;
-	width: 60%;
+	width: 32%;
 	z-index: 1;
 	pointer-events: none;
-	background: linear-gradient(to right, rgba(var(--card-bg), 1) 0%, rgba(var(--card-bg), 0.9) 20%, rgba(var(--card-bg), 0.6) 38%, rgba(var(--card-bg), 0.25) 56%, rgba(var(--card-bg), 0) 75%);
+	background: linear-gradient(to right, rgba(var(--card-bg), 1) 0%, rgba(var(--card-bg), 0.55) 12%, rgba(var(--card-bg), 0) 30%);
 	-webkit-backdrop-filter: blur(4px);
 	backdrop-filter: blur(4px);
-	-webkit-mask-image: linear-gradient(to right, #000 0%, #000 30%, transparent 78%);
-	mask-image: linear-gradient(to right, #000 0%, #000 30%, transparent 78%);
-	transition: background 0.2s ease;
-}
-
-.project.has-preview.is-phone { padding-right: calc(32% + 2rem); }
-.project.is-phone .project-preview, .project.is-phone .project-preview-blur { width: 32%; }
-.project.is-phone .project-preview { opacity: 0.9; }
-.project.is-phone .project-preview-blur {
-	background: linear-gradient(to right, rgba(var(--card-bg), 1) 0%, rgba(var(--card-bg), 0.55) 12%, rgba(var(--card-bg), 0) 30%);
 	-webkit-mask-image: linear-gradient(to right, #000 0%, transparent 30%);
 	mask-image: linear-gradient(to right, #000 0%, transparent 30%);
-}
-
-@media screen and (max-width: 736px) {
-	.project.has-preview.is-phone { padding-right: 1.25rem; }
-	.project.is-phone .project-preview, .project.is-phone .project-preview-blur { left: 0; width: auto; }
+	transition: background 0.2s ease;
 }
 
 @media screen and (max-width: 736px) {
@@ -189,6 +175,7 @@ a.project:hover .project-preview, a.project:focus-visible .project-preview { opa
 		mask-image: linear-gradient(to bottom, transparent 35%, #000 70%);
 	}
 	.project-preview.is-logo img { padding: 1.25rem 1.25rem 2.5rem; }
+	.project.has-preview { padding-right: 1.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
