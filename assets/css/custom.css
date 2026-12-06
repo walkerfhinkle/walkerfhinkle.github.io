@@ -94,3 +94,89 @@ a.project:hover, a.project:focus-visible {
 }
 
 .project[hidden] { display: none; }
+
+/* Project Previews */
+#main article#projects { width: 52rem; }
+
+.project.has-preview {
+	--card-bg: 35, 39, 42;
+	position: relative;
+	overflow: hidden;
+	min-height: 13rem;
+	padding-right: 47%;
+	background: rgb(var(--card-bg));
+}
+a.project.has-preview:hover, a.project.has-preview:focus-visible { --card-bg: 40, 41, 38; }
+.project.has-preview > span:not(.project-preview):not(.project-preview-blur), .project.has-preview > h3, .project.has-preview > p { position: relative; z-index: 2; }
+
+.project-preview {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	width: 60%;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+	opacity: 0.75;
+	transition: opacity 0.3s ease;
+}
+a.project:hover .project-preview, a.project:focus-visible .project-preview { opacity: 1; }
+
+.project-preview iframe {
+	position: absolute;
+	top: 0;
+	left: 0;
+	border: 0;
+	background: #fff;
+	transform-origin: 0 0;
+	transform: scale(var(--preview-scale, 0.3));
+}
+.project-preview img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: top center;
+}
+.project-preview.is-logo img { object-fit: contain; padding: 1.5rem 1.5rem 1.5rem 35%; }
+
+.project-preview-blur {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	width: 60%;
+	z-index: 1;
+	pointer-events: none;
+	background: linear-gradient(to right, rgba(var(--card-bg), 1) 0%, rgba(var(--card-bg), 0.9) 20%, rgba(var(--card-bg), 0.6) 38%, rgba(var(--card-bg), 0.25) 56%, rgba(var(--card-bg), 0) 75%);
+	-webkit-backdrop-filter: blur(4px);
+	backdrop-filter: blur(4px);
+	-webkit-mask-image: linear-gradient(to right, #000 0%, #000 30%, transparent 78%);
+	mask-image: linear-gradient(to right, #000 0%, #000 30%, transparent 78%);
+	transition: background 0.2s ease;
+}
+
+@media screen and (max-width: 736px) {
+	.project.has-preview {
+		min-height: 0;
+		padding: 10rem 1.25rem 1.25rem;
+	}
+	.project-preview, .project-preview-blur {
+		left: 0;
+		bottom: auto;
+		width: auto;
+		height: 9rem;
+	}
+	.project-preview-blur {
+		background: linear-gradient(to bottom, rgba(var(--card-bg), 0) 35%, rgba(var(--card-bg), 0.6) 70%, rgba(var(--card-bg), 1) 100%);
+		-webkit-mask-image: linear-gradient(to bottom, transparent 35%, #000 70%);
+		mask-image: linear-gradient(to bottom, transparent 35%, #000 70%);
+	}
+	.project-preview.is-logo img { padding: 1.25rem 1.25rem 2.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.project-preview, .project-preview-blur { transition: none; }
+}
