@@ -14,6 +14,7 @@ Every `<a class="project">` card shows a live, scaled-down preview of its link o
 - `data-preview-img="images/name.png"` – show a screenshot instead of the live site
 - `data-preview-img="images/logo.png" data-preview="logo"` – show a logo, fit inside the card
 - `data-preview-url="https://..."` – preview a different page than the card links to
-- `data-preview-width="430"` – render the live page at a phone width instead of desktop
+- `data-preview="phone"` – for phone-shaped pages: zoomed in, in a narrower box on the right
+- `data-preview-width="430"` – render the live page at a custom width
 
 If a live preview shows up blank, that site blocks being embedded; switch that card to a screenshot or logo.

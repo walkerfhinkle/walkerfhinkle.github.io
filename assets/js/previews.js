@@ -4,6 +4,7 @@
 	var cards = document.querySelectorAll('a.project');
 	var DEFAULT_WIDTH = 1280;
 	var DEFAULT_HEIGHT = 900;
+	var PHONE_WIDTH = 430;
 
 	/* Build */
 	function build(card) {
@@ -23,7 +24,9 @@
 			box.appendChild(pic);
 			if (mode === 'logo') box.classList.add('is-logo');
 		} else {
-			var w = parseInt(card.getAttribute('data-preview-width'), 10) || DEFAULT_WIDTH;
+			var phone = mode === 'phone';
+			if (phone) card.classList.add('is-phone');
+			var w = parseInt(card.getAttribute('data-preview-width'), 10) || (phone ? PHONE_WIDTH : DEFAULT_WIDTH);
 			var frame = document.createElement('iframe');
 			frame.width = w;
 			frame.height = DEFAULT_HEIGHT;
